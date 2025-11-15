@@ -1,53 +1,120 @@
-# Getting Started with Create React App
+# Tweet Comment Fetch App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React application that fetches and categorizes tweet comments based on length into green flags (short comments) and red flags (long comments).
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- 🟢 **Green Flags** - Comments with text length ≤ 10 characters
+- 🔴 **Red Flags** - Comments with text length > 10 characters
+- 📢 **Toast Notifications** - User-friendly notifications instead of browser alerts
+- 🎨 **Colored Sections** - Visual distinction with green and red themed backgrounds
+- ⚙️ **Environment Configuration** - API base URL configured via `.env` file
 
-### `npm start`
+## Prerequisites
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Node.js (v14 or higher)
+- npm or yarn
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Installation
 
-### `npm test`
+1. Clone or extract the project
+2. Navigate to the project directory
+3. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Configuration
 
-### `npm run build`
+Create a `.env` file in the root directory with the following variable:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```properties
+REACT_APP_API_BASE_URL=http://localhost:5000/api
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Running the App
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Development Mode
 
-### `npm run eject`
+```bash
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- Opens the app at [http://localhost:3000](http://localhost:3000)
+- App auto-reloads when you make changes
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Production Build
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+npm run build
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- Creates optimized production build in the `build` folder
 
-## Learn More
+### Run Tests
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+npm test
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Project Structure
 
-### Code Splitting
+```
+src/
+├── App.js           - Main app component wrapper
+├── Home.js          - Main comment fetch component
+├── App.css          - Styling (includes toast notifications)
+├── index.js         - React entry point
+└── index.css        - Global styles
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## API Requirements
+
+The app expects a backend API running at the URL specified in `.env` with the following endpoint:
+
+```
+GET /api/comments/{tweetId}
+```
+
+Expected response format:
+```json
+[
+  {
+    "_id": "unique_id",
+    "text": "comment text"
+  }
+]
+```
+
+## Usage
+
+1. Enter a Tweet ID in the input field
+2. Click "Fetch Comments" button
+3. Comments will be automatically categorized:
+   - **Green Flags** - Short comments (≤10 characters)
+   - **Red Flags** - Long comments (>10 characters)
+4. Use "Hide All" buttons to clear each section
+
+## Notifications
+
+- ✅ Success - Green toast (hide actions)
+- ❌ Error - Red toast (validation errors)
+- ℹ️ Info - Blue toast (general information)
+
+Notifications auto-dismiss after 3 seconds.
+
+## Technologies Used
+
+- React 19.2.0
+- Create React App
+- CSS3 (Flexbox, Animations)
+
+## Notes
+
+- The app uses React hooks (useState) for state management
+- Environment variables must start with `REACT_APP_` prefix (Create React App requirement)
+- Make sure the backend API is running before fetching comments
+
 
 ### Analyzing the Bundle Size
 
